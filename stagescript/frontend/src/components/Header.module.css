@@ -1,0 +1,74 @@
+.header {
+  background: var(--curtain-dark);
+  background-image: repeating-linear-gradient(
+    90deg, transparent, transparent 40px,
+    rgba(255,255,255,0.025) 40px, rgba(255,255,255,0.025) 41px
+  );
+  color: var(--gold-light);
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 62px;
+  box-shadow: 0 2px 18px rgba(0,0,0,0.38);
+  position: sticky; top: 0; z-index: 200;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.sub {
+  display: block;
+  font-size: 0.62rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.8;
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.right { display: flex; align-items: center; gap: 14px; }
+
+.apiBadge {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 0.65rem; font-family: var(--font-mono);
+  color: var(--gold-light); opacity: 0.7;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4caf50;
+  animation: blink 2s infinite;
+}
+@keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+.badge {
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.28);
+  color: var(--gold-light);
+  padding: 4px 12px; border-radius: 20px;
+  font-size: 0.7rem; font-family: var(--font-mono); letter-spacing: 0.1em;
+}
+
+/* ── Nav ── */
+.nav {
+  background: var(--cream);
+  border-bottom: 2px solid var(--border);
+  display: flex; align-items: center;
+  padding: 0 28px; gap: 2px;
+  position: sticky; top: 62px; z-index: 190;
+}
+.tab {
+  padding: 13px 18px;
+  border: none; background: none;
+  font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+  color: var(--muted); cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.18s;
+  display: flex; align-items: center; gap: 7px;
+  position: relative; top: 2px;
+  white-space: nowrap;
+}
+.tab:hover { color: var(--ink); }
+.tab.active { color: var(--curtain); border-bottom-color: var(--curtain); font-weight: 600; }

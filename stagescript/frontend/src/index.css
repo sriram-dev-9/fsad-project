@@ -1,0 +1,157 @@
+/* ── Reset & Tokens ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink:          #1a1410;
+  --parchment:    #f5f0e8;
+  --cream:        #faf7f2;
+  --gold:         #c9a84c;
+  --gold-light:   #e8d5a0;
+  --curtain:      #8b1a1a;
+  --curtain-dark: #5c1010;
+  --spotlight:    #fff8e8;
+  --muted:        #7a6e62;
+  --border:       #d4c9b8;
+  --shadow:       rgba(26,20,16,0.12);
+  --radius:       10px;
+  --font-serif:   'Playfair Display', Georgia, serif;
+  --font-sans:    'DM Sans', system-ui, sans-serif;
+  --font-mono:    'DM Mono', 'Courier New', monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar          { width: 6px; height: 6px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── Utilities ──────────────────────────────────────── */
+.serif  { font-family: var(--font-serif); }
+.mono   { font-family: var(--font-mono); }
+.muted  { color: var(--muted); }
+
+/* ── Buttons ────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 9px 18px;
+  border: none; border-radius: 8px;
+  font-family: var(--font-sans); font-size: 0.82rem; font-weight: 500;
+  cursor: pointer; transition: all 0.18s;
+  text-decoration: none;
+}
+.btn-primary  { background: var(--curtain);  color: #fff; }
+.btn-primary:hover  { background: var(--curtain-dark); transform: translateY(-1px); box-shadow: 0 4px 14px rgba(139,26,26,0.28); }
+.btn-secondary { background: #fff; color: var(--ink); border: 1.5px solid var(--border); }
+.btn-secondary:hover { border-color: var(--gold); }
+.btn-danger   { background: #fff0f0; color: var(--curtain); border: 1px solid #ffd0d0; }
+.btn-danger:hover { background: var(--curtain); color: #fff; }
+.btn-sm       { padding: 5px 12px; font-size: 0.75rem; border-radius: 6px; }
+.btn:disabled { opacity: 0.5; pointer-events: none; }
+
+/* ── Form controls ───────────────────────────────────── */
+.form-group   { margin-bottom: 16px; }
+.form-row     { display: flex; gap: 14px; }
+.form-row .form-group { flex: 1; }
+.form-label {
+  display: block; margin-bottom: 5px;
+  font-size: 0.74rem; font-weight: 600; letter-spacing: 0.02em;
+}
+.form-input, .form-select, .form-textarea {
+  width: 100%; padding: 9px 13px;
+  border: 1.5px solid var(--border); border-radius: 8px;
+  font-family: var(--font-sans); font-size: 0.85rem; color: var(--ink);
+  background: #fff; outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+}
+.form-textarea { resize: vertical; min-height: 76px; line-height: 1.55; }
+
+/* ── Modal ──────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(26,20,16,0.55);
+  backdrop-filter: blur(4px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal {
+  background: #fff; border-radius: 16px;
+  width: 520px; max-width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+  animation: slideUp 0.25s cubic-bezier(0.34,1.56,0.64,1);
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: scale(0.93) translateY(18px); }
+  to   { opacity: 1; transform: none; }
+}
+.modal-header {
+  padding: 22px 26px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title { font-family: var(--font-serif); font-size: 1.25rem; }
+.modal-close {
+  background: none; border: none; font-size: 1.5rem; line-height: 1;
+  cursor: pointer; color: var(--muted); padding: 2px 8px; border-radius: 6px;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: var(--parchment); }
+.modal-body   { padding: 22px 26px; }
+.modal-footer { padding: 14px 26px 22px; display: flex; gap: 10px; justify-content: flex-end; }
+
+/* ── Color swatches ─────────────────────────────────── */
+.color-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.color-swatch {
+  width: 26px; height: 26px; border-radius: 50%;
+  cursor: pointer; border: 3px solid transparent;
+  transition: all 0.15s;
+}
+.color-swatch.selected { border-color: var(--ink); transform: scale(1.18); }
+
+/* ── Stat card ──────────────────────────────────────── */
+.stat-card {
+  background: #fff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 16px 20px; flex: 1; transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--gold); }
+.stat-num  { font-family: var(--font-serif); font-size: 2rem; color: var(--curtain); line-height: 1; }
+.stat-label { font-size: 0.68rem; font-family: var(--font-mono); text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--muted); margin-top: 4px; }
+
+/* ── Badge / chip ───────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 0.7rem; font-family: var(--font-mono); font-weight: 500;
+}
+
+/* ── Toast ──────────────────────────────────────────── */
+.toast-wrap {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 1000; display: flex; flex-direction: column; gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  background: var(--ink); color: var(--gold-light);
+  padding: 11px 16px; border-radius: 10px;
+  font-size: 0.8rem; font-family: var(--font-mono);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+  display: flex; align-items: center; gap: 8px;
+  animation: toastIn 0.28s ease, toastOut 0.28s ease 2.6s forwards;
+}
+@keyframes toastIn  { from { opacity:0; transform: translateY(14px) scale(0.95); } to { opacity:1; transform: none; } }
+@keyframes toastOut { to   { opacity:0; transform: translateY(6px); } }
